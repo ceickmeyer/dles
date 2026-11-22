@@ -13,6 +13,7 @@ import { quordleParser } from './quordle';
 import { estimadleParser } from './estimadle';
 import { genericParser } from './generic';
 import { wikigameParser } from './wikigame';
+import { movieTimelinerParser } from './movietimeliner';
 
 export interface Parser {
 	name: string;
@@ -34,7 +35,8 @@ export const PARSERS: Record<string, Parser> = {
 	quordle: quordleParser,
 	estimadle: estimadleParser,
 	generic: genericParser,
-	wikigame: wikigameParser
+	wikigame: wikigameParser,
+	movietimeliner: movieTimelinerParser
 };
 
 export const PARSER_OPTIONS = [
@@ -54,6 +56,7 @@ export const PARSER_OPTIONS = [
 	{ value: 'estimadle', label: 'Estimadle (0–100%)' },
 	{ value: 'generic', label: 'Generic (first number)' },
 	{ value: 'wikigame', label: 'WikiGame (steps + time tiebreaker)' },
+	{ value: 'movietimeliner', label: 'Movie Timeliner (count 🟩)' },
 	{ value: 'custom', label: 'Custom regex…' }
 ];
 
