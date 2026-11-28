@@ -2,11 +2,13 @@
 	let {
 		parsedScore,
 		maxScore = null,
+		dnf = false,
 		onconfirm,
 		oncancel
 	}: {
 		parsedScore: number;
 		maxScore?: number | null;
+		dnf?: boolean;
 		onconfirm: (score: number) => void;
 		oncancel: () => void;
 	} = $props();
@@ -19,10 +21,11 @@
 
 <div class="rounded-xl border border-zinc-700 bg-zinc-800 p-5">
 	<p class="mb-3 text-sm text-zinc-300">
-		We got <span class="text-lg font-bold text-amber-400">{parsedScore}</span> from your result — does
-		that look right?
+		We got <span class="text-lg font-bold text-amber-400">{dnf ? 'DNF' : parsedScore}</span> from your
+		result — does that look right?
 	</p>
-	<div class="mb-4 flex items-center gap-2">
+	<!-- A DNF is stored as max_score + 1; editing that sentinel number makes no sense. -->
+	<div class="mb-4 flex items-center gap-2" class:hidden={dnf}>
 		<label for="edit-score" class="text-xs text-zinc-400">Edit score:</label>
 		<input
 			id="edit-score"

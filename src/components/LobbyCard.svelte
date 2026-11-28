@@ -199,7 +199,7 @@
 	function validateScore(score: number): string {
 		if (!Number.isFinite(score)) return 'Enter a valid number.';
 		if (score < 0) return 'Score cannot be negative.';
-		if (game.max_score !== null && score > game.max_score)
+		if (game.max_score !== null && score > game.max_score && !isDnf(score, game))
 			return `Score cannot exceed ${game.max_score}.`;
 		return '';
 	}
@@ -501,6 +501,7 @@
 							<div class="mt-2">
 								<ParseConfirm
 									{parsedScore}
+									dnf={isDnf(parsedScore, game)}
 									onconfirm={confirmParsed}
 									oncancel={() => {
 										showConfirm = false;
@@ -649,7 +650,9 @@
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<div
 						class="flex items-baseline gap-2 text-sm {s.share_text ? 'cursor-default' : ''}"
-						onmouseenter={s.share_text && canHover ? (e) => showShareTip(e, s.share_text!) : undefined}
+						onmouseenter={s.share_text && canHover
+							? (e) => showShareTip(e, s.share_text!)
+							: undefined}
 						onmouseleave={s.share_text && canHover ? hideShareTip : undefined}
 						onclick={s.share_text && !canHover
 							? toggleTip(
