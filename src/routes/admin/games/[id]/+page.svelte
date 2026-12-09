@@ -114,6 +114,33 @@
 			confirmDelete = false;
 			return;
 		}
+		// Also strip it from the weekly schedule: a stale ID left there made the
+		// scheduler's lineup insert fail on that day, leaving an empty session.
+		const { data: days, error: e4 } = await supabase
+			.from('weekly_schedule')
+			.select('day_of_week, game_ids, special_game_id')
+			.contains('game_ids', [data.game.id]);
+		if (e4) {
+			error = e4.message;
+			deleting = false;
+			confirmDelete = false;
+			return;
+		}
+		for (const day of days ?? []) {
+			const { error: e5 } = await supabase
+				.from('weekly_schedule')
+				.update({
+					game_ids: (day.game_ids as string[]).filter((id) => id !== data.game.id),
+					special_game_id: day.special_game_id === data.game.id ? null : day.special_game_id
+				})
+				.eq('day_of_week', day.day_of_week);
+			if (e5) {
+				error = e5.message;
+				deleting = false;
+				confirmDelete = false;
+				return;
+			}
+		}
 		const { error: e3 } = await supabase.from('games').delete().eq('id', data.game.id);
 		if (e3) {
 			error = e3.message;
