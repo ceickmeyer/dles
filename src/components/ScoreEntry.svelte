@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { parseShareText } from '$lib/parsers';
+	import { cleanShareText, parseShareText } from '$lib/parsers';
 	import { isDnf } from '$lib/utils';
 	import type { Game } from '$lib/database.types';
 
@@ -43,7 +43,7 @@
 		if (parsedScore === null) return;
 		const validationError = validateScore(parsedScore);
 		if (validationError) { error = validationError; return; }
-		await doSubmit(parsedScore, shareText.trim());
+		await doSubmit(parsedScore, cleanShareText(shareText.trim(), game.share_parser));
 	}
 
 	async function submitManual() {

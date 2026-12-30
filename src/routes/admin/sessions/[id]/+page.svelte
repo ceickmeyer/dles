@@ -2,6 +2,7 @@
 	import { invalidateAll } from '$app/navigation';
 	import { supabase } from '$lib/supabase';
 	import { displayName, formatScore } from '$lib/utils';
+	import { cleanShareText } from '$lib/parsers';
 
 	let { data } = $props();
 	const session = $derived(
@@ -505,7 +506,7 @@
 										<td
 											class="hidden max-w-xs truncate px-4 py-2.5 text-xs text-ayu-muted md:table-cell"
 										>
-											{score.share_text ?? '—'}
+											{score.share_text ? cleanShareText(score.share_text, game.share_parser) : '—'}
 										</td>
 										<td class="px-4 py-2.5 text-right whitespace-nowrap">
 											{#if confirmDeleteId === score.id}

@@ -73,6 +73,21 @@ export function testCustomRegex(regex: string, text: string): number | null {
 	}
 }
 
+// A link, plus the "Play here:" / "Play now at" wording that only introduces it
+const SHARE_LINK =
+	/(?:\bplay(?:\s+(?:now|here|at|it|today['’]s\s+game))*\s*:?\s*)?<?(?:https?:\/\/|www\.)[^\s>]+>?/gi;
+
+// Custom-regex games mostly end their share text with a link nobody needs to see.
+// Parse the score from the original text first: a regex may rely on the link.
+export function cleanShareText(text: string, parserKey: string | null): string {
+	if (parserKey !== 'custom') return text;
+	return text
+		.replace(SHARE_LINK, '')
+		.replace(/[^\S\n]+$/gm, '')
+		.replace(/\n{3,}/g, '\n\n')
+		.trim();
+}
+
 export function parseShareText(
 	text: string,
 	parserKey: string | null,

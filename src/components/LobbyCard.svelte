@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { supabase } from '$lib/supabase';
-	import { parseShareText } from '$lib/parsers';
+	import { cleanShareText, parseShareText } from '$lib/parsers';
 	import { playerStore } from '$lib/stores/player';
 	import { dnfScore, isDnf, formatScore } from '$lib/utils';
 	import { sounds } from '$lib/sounds';
@@ -211,7 +211,7 @@
 			error = err;
 			return;
 		}
-		await doSubmit(score, shareText.trim());
+		await doSubmit(score, cleanShareText(shareText.trim(), game.share_parser));
 	}
 
 	async function submitManual() {
@@ -707,7 +707,7 @@
 		class="pointer-events-none fixed z-50 rounded-lg border border-ayu-border bg-zinc-900 px-3 py-2 shadow-xl"
 		style="left:{shareTipX}px;top:{shareTipY}px;transform:translateY(-100%) translateX(-50%)"
 	>
-		<pre class="text-sm leading-snug">{shareTipText}</pre>
+		<pre class="text-sm leading-snug">{cleanShareText(shareTipText, game.share_parser)}</pre>
 	</div>
 {/if}
 
