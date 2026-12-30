@@ -43,7 +43,7 @@
 		if (parsedScore === null) return;
 		const validationError = validateScore(parsedScore);
 		if (validationError) { error = validationError; return; }
-		await doSubmit(parsedScore, cleanShareText(shareText.trim(), game.share_parser));
+		await doSubmit(parsedScore, cleanShareText(shareText.trim()));
 	}
 
 	async function submitManual() {

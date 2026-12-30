@@ -506,7 +506,7 @@
 										<td
 											class="hidden max-w-xs truncate px-4 py-2.5 text-xs text-ayu-muted md:table-cell"
 										>
-											{score.share_text ? cleanShareText(score.share_text, game.share_parser) : '—'}
+											{score.share_text ? cleanShareText(score.share_text) : '—'}
 										</td>
 										<td class="px-4 py-2.5 text-right whitespace-nowrap">
 											{#if confirmDeleteId === score.id}

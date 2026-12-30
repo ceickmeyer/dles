@@ -211,7 +211,7 @@
 			error = err;
 			return;
 		}
-		await doSubmit(score, cleanShareText(shareText.trim(), game.share_parser));
+		await doSubmit(score, cleanShareText(shareText.trim()));
 	}
 
 	async function submitManual() {
@@ -707,7 +707,7 @@
 		class="pointer-events-none fixed z-50 rounded-lg border border-ayu-border bg-zinc-900 px-3 py-2 shadow-xl"
 		style="left:{shareTipX}px;top:{shareTipY}px;transform:translateY(-100%) translateX(-50%)"
 	>
-		<pre class="text-sm leading-snug">{cleanShareText(shareTipText, game.share_parser)}</pre>
+		<pre class="text-sm leading-snug">{cleanShareText(shareTipText)}</pre>
 	</div>
 {/if}
 
